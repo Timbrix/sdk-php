@@ -10,6 +10,16 @@ use Timbrix\TimbrixClient;
 
 final class TimbrixClientTest extends TestCase
 {
+    public function test_accessor_methods_return_the_resource_properties(): void
+    {
+        $client = new TimbrixClient('key');
+
+        $this->assertSame($client->invoices, $client->invoices());
+        $this->assertSame($client->customers, $client->customers());
+        $this->assertSame($client->products, $client->products());
+        $this->assertSame($client->sat, $client->sat());
+    }
+
     public function test_rejects_empty_api_key(): void
     {
         $this->expectException(InvalidArgumentException::class);

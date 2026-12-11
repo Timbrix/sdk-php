@@ -1,5 +1,11 @@
 # @timbrix/sdk-php
 
+## 0.2.0
+
+### Minor Changes
+
+- f89410d: Métodos `invoices()`, `customers()`, `products()` y `sat()` en `TimbrixClient`, equivalentes a las propiedades. Los usa el facade de `timbrix/laravel` (TIM-312).
+
 ## 0.1.2
 
 ### Patch Changes

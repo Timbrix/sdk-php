@@ -22,7 +22,7 @@ use Timbrix\Resources\Sat;
  */
 final class TimbrixClient
 {
-    public const VERSION = '0.1.2';
+    public const VERSION = '0.2.0';
     public const DEFAULT_BASE_URL = 'https://api.timbrix.mx';
     public const DEFAULT_TIMEOUT = 30.0;
     public const DEFAULT_MAX_RETRIES = 2;
@@ -110,6 +110,39 @@ final class TimbrixClient
             'products' => $this->products,
             'sat' => $this->sat,
         ];
+    }
+
+    /**
+     * Equivalente a la propiedad `invoices`. Existe para facades y contenedores,
+     * que solo reenvían llamadas a métodos.
+     */
+    public function invoices(): Invoices
+    {
+        return $this->invoices;
+    }
+
+    /**
+     * Equivalente a la propiedad `customers`.
+     */
+    public function customers(): Customers
+    {
+        return $this->customers;
+    }
+
+    /**
+     * Equivalente a la propiedad `products`.
+     */
+    public function products(): Products
+    {
+        return $this->products;
+    }
+
+    /**
+     * Equivalente a la propiedad `sat`.
+     */
+    public function sat(): Sat
+    {
+        return $this->sat;
     }
 
     /**

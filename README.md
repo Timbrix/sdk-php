@@ -22,7 +22,8 @@ $invoice = $timbrix->invoices->create([
     'type' => 'I', 'use' => 'G03', 'paymentForm' => '01', 'paymentMethod' => 'PUE',
     'date' => (new DateTimeImmutable('now', new DateTimeZone('America/Mexico_City')))->format('Y-m-d\TH:i:s'),
     'customerId' => $customerId,
-    'items' => [['productId' => $productId, 'quantity' => 1]],
+    'items' => [['productId' => $productId, 'quantity' => 1, 'discount' => 50.00]],
+    'paymentConditions' => 'Pago a 30 días',
     'idempotencyKey' => $orderId,
 ]);
 file_put_contents('factura.pdf', $timbrix->invoices->getPdf($invoice->uuid));
@@ -30,11 +31,15 @@ file_put_contents('factura.pdf', $timbrix->invoices->getPdf($invoice->uuid));
 
 Con una API key de sandbox (`sk_test_...`) el CFDI no tiene validez fiscal; con una de producción (`sk_live_...`), sí. Las keys creadas antes de este formato empiezan solo con `sk_`; su entorno se ve en el panel, en la lista de API keys. No expongas la key en código que corre en el navegador.
 
+`discount` es el descuento del concepto en pesos, antes de impuestos (no puede superar el importe del concepto), y `paymentConditions` son las condiciones de pago del CFDI. Ambos aplican a Ingreso y Egreso, no a Traslado.
+
 Pasa siempre una `idempotencyKey` estable (por ejemplo, el id de tu pedido) al timbrar: es lo que permite al SDK reintentar sin riesgo de duplicar un CFDI.
 
 ## Recursos y métodos
 
 Todos los métodos aceptan arrays asociativos con las llaves camelCase de la API y devuelven modelos de solo lectura (`toArray()` conserva los campos que el SDK aún no declara). Cada API key pertenece a una sola organización; para emitir con otro RFC emisor, usa una API key de esa organización.
+
+Cada recurso también está disponible como método: `$timbrix->invoices()` equivale a `$timbrix->invoices`, y lo mismo con `customers()`, `products()` y `sat()`. Los métodos existen para facades y contenedores, como el de [`timbrix/laravel`](https://github.com/Timbrix/laravel).
 
 | Recurso               | Método                                          | Qué hace                                             |
 | --------------------- | ----------------------------------------------- | ---------------------------------------------------- |
